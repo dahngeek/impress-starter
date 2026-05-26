@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{PRESENTATION_NAME}}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+  <!-- Shared base + presentation styles -->
+  <link rel="stylesheet" href="../../shared/css/impress-base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── HUD ── -->
+<a id="back-to-hub" href="../../index.html">
+  <i class="fas fa-chevron-left"></i> All Decks
+</a>
+<div id="progress-bar"></div>
+<div id="step-counter">1 / 3</div>
+<div id="nav-hint">Space / Arrow keys &nbsp;·&nbsp; O for overview &nbsp;·&nbsp; ESC back</div>
+
+
+<!-- ─────────────────────────────────────────────────────── -->
+<!--   impress.js canvas                                     -->
+<!--   Coordinates reference:                               -->
+<!--     data-x / data-y  — position in 3D space            -->
+<!--     data-z           — depth (+ = toward viewer)       -->
+<!--     data-scale       — zoom (>1 = out, <1 = in)        -->
+<!--     data-rotate-x/y/z — rotation on each axis          -->
+<!--     data-transition-duration — ms for this transition  -->
+<!-- ─────────────────────────────────────────────────────── -->
+<div id="impress"
+     data-transition-duration="900"
+     data-width="1000"
+     data-height="700"
+     data-max-scale="3"
+     data-min-scale="0">
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 1 — Title
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-1" class="step slide-title"
+       data-x="0" data-y="0" data-z="0" data-scale="1">
+
+    <div class="inner">
+      <div class="eyebrow">
+        <i class="fas fa-cube"></i>
+        <span>{{PRESENTATION_NAME}}</span>
+      </div>
+      <h1 class="title gradient-text">Your Title Here</h1>
+      <p class="subtitle">Subtitle or tagline — press Space to advance</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 2 — Content
+       Replace data-x / data-y to position in 3D space.
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-2" class="step slide-content"
+       data-x="2200" data-y="0" data-z="0" data-scale="1">
+
+    <div class="inner">
+      <div class="slide-header">
+        <span class="slide-number">02</span>
+        <h2>Content Slide</h2>
+        <p>A brief description or sub-heading</p>
+      </div>
+
+      <ul class="bullet-list">
+        <li data-animate="animate__fadeInLeft"><i class="fas fa-check"></i> First point — add your content here</li>
+        <li data-animate="animate__fadeInLeft"><i class="fas fa-check"></i> Second point — Animate.css classes available</li>
+        <li data-animate="animate__fadeInLeft"><i class="fas fa-check"></i> Third point — GSAP animations on enter</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 3 — End / CTA
+       3D rotation example: rotated 5° on Z
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-3" class="step slide-end"
+       data-x="4400" data-y="0" data-z="0"
+       data-rotate-z="-5" data-scale="1">
+
+    <div class="inner end-inner">
+      <h2 class="end-title gradient-text">Thanks!</h2>
+      <p class="end-sub">Any questions?</p>
+      <a href="../../index.html" class="back-btn">
+        <i class="fas fa-home"></i> Back to Hub
+      </a>
+    </div>
+  </div>
+
+</div><!-- /#impress -->
+
+
+<!-- Scripts -->
+<script src="https://unpkg.com/impress.js/js/impress.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="../../shared/js/impress-utils.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  document.addEventListener('impress:stepenter', function (e) {
+    const id = e.target.id;
+
+    /* ── Add your per-slide GSAP animations here ── */
+
+    if (id === 'step-1') {
+      gsap.from('#step-1 .eyebrow', { opacity: 0, y: -20, duration: 0.5 });
+      gsap.from('#step-1 .title',   { opacity: 0, y:  40, duration: 0.7, delay: 0.2, ease: 'power3.out' });
+      gsap.from('#step-1 .subtitle',{ opacity: 0, y:  20, duration: 0.5, delay: 0.5 });
+    }
+
+    if (id === 'step-2') {
+      gsap.from('#step-2 .slide-header', { opacity: 0, y: -20, duration: 0.5 });
+      gsap.from('#step-2 li', { opacity: 0, x: -30, stagger: 0.15, duration: 0.4, delay: 0.3, ease: 'power2.out' });
+    }
+
+    if (id === 'step-3') {
+      gsap.from('#step-3 .end-title', { opacity: 0, scale: 0.7, duration: 0.7, ease: 'back.out(1.4)' });
+      gsap.from('#step-3 .end-sub',   { opacity: 0, y: 20, duration: 0.5, delay: 0.4 });
+      gsap.from('#step-3 .back-btn',  { opacity: 0, y: 16, duration: 0.4, delay: 0.7, ease: 'back.out(1.4)' });
+    }
+  });
+
+  impress().init();
+})();
+</script>
+
+</body>
+</html>

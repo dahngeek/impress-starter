@@ -1,0 +1,776 @@
+/* =====================================================
+   impress-base.css — shared foundation for all decks
+   ===================================================== */
+
+:root {
+  --bg:            #FAFAFA;
+  --bg-alt:        #F3F3F7;
+  --surface:       #FFFFFF;
+  --surface-alt:   #F8F7FF;
+  --border:        rgba(0, 0, 0, 0.08);
+  --border-accent: rgba(108, 99, 196, 0.30);
+
+  --purple:        #6C63C4;
+  --purple-light:  #9D97DC;
+  --purple-dark:   #4A4398;
+  --cyan:          #3B9FCE;
+  --cyan-light:    #7DC4E8;
+  --gold:          #C4922A;
+  --gold-light:    #E0BB6A;
+  --rose:          #D4627A;
+  --green:         #3EA876;
+
+  --text:          #2D2D3A;
+  --text-secondary:#545466;
+  --text-muted:    #8A8AA8;
+  --text-dim:      #B5B5CC;
+
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'Inter', system-ui, sans-serif;
+  --font-accent:   'Space Grotesk', sans-serif;
+  --font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius:        10px;
+  --radius-lg:     16px;
+  --radius-xl:     24px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Body ── */
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  line-height: 1.6;
+}
+
+/* ── Fallback ── */
+.fallback-message {
+  display: block;
+  text-align: center;
+  padding: 4rem 2rem;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+.impress-supported .fallback-message { display: none; }
+
+/* ══════════════════════════════════════════════════════
+   STEP / SLIDE FRAME
+   ══════════════════════════════════════════════════════ */
+.step {
+  position: relative;
+  width: 1000px;
+  height: 700px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 8px 32px rgba(108, 99, 196, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* No border/shadow for full-bleed creative slides */
+.step.step-bare {
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.impress-enabled .step {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.impress-enabled .step.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.impress-enabled .step.past,
+.impress-enabled .step.future {
+  opacity: 0.15;
+}
+
+/* ── HUD ── */
+#progress-bar {
+  position: fixed;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+  width: 0%;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 9999;
+}
+
+#step-counter {
+  position: fixed;
+  bottom: 18px; right: 22px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  z-index: 9999;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+#back-to-hub {
+  position: fixed;
+  top: 18px; left: 22px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  transition: color 0.2s, border-color 0.2s;
+}
+#back-to-hub:hover { color: var(--text); border-color: var(--border-accent); }
+
+#nav-hint {
+  position: fixed;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-accent);
+  font-size: 0.74rem;
+  color: var(--text-dim);
+  z-index: 9999;
+  pointer-events: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════════════════
+   SLIDE CHROME
+   A macOS-style window frame for structured slides.
+
+   Usage:
+     <div class="step">
+       <div class="slide-chrome">
+         <div class="chrome-header">
+           <div class="chrome-dots">
+             <span class="chrome-dot"></span>
+             <span class="chrome-dot"></span>
+             <span class="chrome-dot"></span>
+           </div>
+           <div class="chrome-sep"></div>
+           <span class="chrome-title">Slide Title</span>
+           <span class="chrome-num">01 / 09</span>
+         </div>
+         <div class="chrome-body">
+           ... content ...
+         </div>
+       </div>
+     </div>
+   ══════════════════════════════════════════════════════ */
+.slide-chrome {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.chrome-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  height: 40px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+  background: #F2F2F8;
+}
+
+.chrome-dots {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.chrome-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.chrome-dot:nth-child(1) { background: rgba(220, 68,  68,  0.65); }
+.chrome-dot:nth-child(2) { background: rgba(230, 160, 30,  0.65); }
+.chrome-dot:nth-child(3) { background: rgba(40,  168, 100, 0.65); }
+
+.chrome-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.chrome-icon {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.chrome-title {
+  flex: 1;
+  font-family: var(--font-accent);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.chrome-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.chrome-body {
+  flex: 1;
+  padding: 20px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+/* ── Section heading inside chrome-body ── */
+.s-heading {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.s-heading h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.s-sub {
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ══════════════════════════════════════════════════════
+   LAYOUT HELPERS — s-row / s-col
+   ══════════════════════════════════════════════════════ */
+.s-row {
+  display: flex;
+  gap: 12px;
+  min-height: 0;
+}
+
+.s-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   CARD MODULE — s-card
+   A bordered, headed content block.
+
+   Usage:
+     <div class="s-card [accent-purple|cyan|gold|green|rose]">
+       <div class="s-card-head">
+         <i class="fas fa-icon s-card-icon"></i>
+         <span class="s-card-title">Title</span>
+         <span class="s-card-badge">tag</span>
+       </div>
+       <div class="s-card-body">
+         content
+       </div>
+       <div class="s-card-foot">footer note</div>
+     </div>
+   ══════════════════════════════════════════════════════ */
+.s-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.s-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--border);
+  background: #F8F8FC;
+  flex-shrink: 0;
+}
+
+.s-card-icon {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.s-card-title {
+  font-family: var(--font-accent);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex: 1;
+  letter-spacing: 0.02em;
+}
+
+.s-card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.s-card-body {
+  padding: 13px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.s-card-foot {
+  padding: 7px 13px;
+  border-top: 1px solid var(--border);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-family: var(--font-accent);
+  flex-shrink: 0;
+}
+
+/* ── Accent color variants ── */
+.s-card.accent-purple { border-color: rgba(108, 99, 196, 0.22); }
+.s-card.accent-purple .s-card-head { background: #EDEAFF; border-color: rgba(108, 99, 196, 0.18); }
+.s-card.accent-purple .s-card-icon  { color: var(--purple); }
+.s-card.accent-purple .s-card-title { color: var(--purple-dark); }
+
+.s-card.accent-cyan { border-color: rgba(59, 159, 206, 0.22); }
+.s-card.accent-cyan .s-card-head { background: #E5F4FC; border-color: rgba(59, 159, 206, 0.18); }
+.s-card.accent-cyan .s-card-icon  { color: var(--cyan); }
+.s-card.accent-cyan .s-card-title { color: #2A7AA8; }
+
+.s-card.accent-gold { border-color: rgba(196, 146, 42, 0.22); }
+.s-card.accent-gold .s-card-head { background: #FEF8E7; border-color: rgba(196, 146, 42, 0.18); }
+.s-card.accent-gold .s-card-icon  { color: var(--gold); }
+.s-card.accent-gold .s-card-title { color: #8C6118; }
+
+.s-card.accent-green { border-color: rgba(62, 168, 118, 0.22); }
+.s-card.accent-green .s-card-head { background: #E8F7F1; border-color: rgba(62, 168, 118, 0.18); }
+.s-card.accent-green .s-card-icon  { color: var(--green); }
+.s-card.accent-green .s-card-title { color: #237550; }
+
+.s-card.accent-rose { border-color: rgba(212, 98, 122, 0.22); }
+.s-card.accent-rose .s-card-head { background: #FDEDF1; border-color: rgba(212, 98, 122, 0.18); }
+.s-card.accent-rose .s-card-icon  { color: var(--rose); }
+.s-card.accent-rose .s-card-title { color: #A63050; }
+
+/* ══════════════════════════════════════════════════════
+   CALLOUT — s-callout
+   Highlighted info / tip / warning block.
+
+   Usage:
+     <div class="s-callout [info|tip|warn]">
+       <i class="fas fa-circle-info"></i>
+       <span>Text content here</span>
+     </div>
+   ══════════════════════════════════════════════════════ */
+.s-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 9px 13px;
+  border-radius: var(--radius);
+  border: 1px solid;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.s-callout i { margin-top: 1px; font-size: 0.78rem; flex-shrink: 0; }
+
+.s-callout.info  { background: rgba(59, 159, 206, 0.06);  border-color: rgba(59, 159, 206, 0.22);  }
+.s-callout.info  i { color: var(--cyan); }
+.s-callout.tip   { background: rgba(62, 168, 118, 0.06);  border-color: rgba(62, 168, 118, 0.22);  }
+.s-callout.tip   i { color: var(--green); }
+.s-callout.warn  { background: rgba(196, 146, 42, 0.06);  border-color: rgba(196, 146, 42, 0.22);  }
+.s-callout.warn  i { color: var(--gold); }
+
+/* ══════════════════════════════════════════════════════
+   STAT BLOCK — s-stat
+   Big number display inside a card body.
+
+   Usage:
+     <div class="s-card-body s-stat">
+       <span class="s-stat-val">42</span>
+       <span class="s-stat-unit">ms</span>
+       <span class="s-stat-label">latency</span>
+     </div>
+   ══════════════════════════════════════════════════════ */
+.s-stat {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 3px !important;
+}
+
+.s-stat-val {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+.s-stat-unit {
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.s-stat-label {
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ══════════════════════════════════════════════════════
+   KEY-VALUE LIST — s-kv-list / s-kv
+   Compact property: value pairs.
+
+   Usage:
+     <div class="s-kv-list">
+       <div class="s-kv">
+         <span class="s-kv-key">key</span>
+         <span class="s-kv-val">value</span>
+       </div>
+     </div>
+   ══════════════════════════════════════════════════════ */
+.s-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.s-kv {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.s-kv-key {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+  min-width: 90px;
+}
+
+.s-kv-val { color: var(--text-secondary); }
+
+/* ══════════════════════════════════════════════════════
+   LIST — s-list
+   Icon-prefixed bullet list.
+
+   Usage:
+     <ul class="s-list">
+       <li><i class="fas fa-check"></i> Item text</li>
+     </ul>
+   ══════════════════════════════════════════════════════ */
+.s-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.s-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.s-list li i {
+  margin-top: 3px;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════════════════════
+   INLINE UTILITIES
+   ══════════════════════════════════════════════════════ */
+
+/* Divider */
+.s-divider {
+  height: 1px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* Inline code */
+.s-code {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #2A7AA8;
+  background: rgba(59, 159, 206, 0.08);
+  border: 1px solid rgba(59, 159, 206, 0.18);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Attribute tag (impress.js data-* display) */
+.attr-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--purple-dark);
+  background: rgba(108, 99, 196, 0.07);
+  border: 1px solid rgba(108, 99, 196, 0.18);
+  padding: 3px 9px;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+/* Tag / pill */
+.s-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-accent);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  letter-spacing: 0.04em;
+}
+.s-tag.purple { color: var(--purple-dark);  border-color: rgba(108,99,196,0.28); background: rgba(108,99,196,0.08); }
+.s-tag.cyan   { color: #2A7AA8;             border-color: rgba(59,159,206,0.28); background: rgba(59,159,206,0.08); }
+.s-tag.gold   { color: #8C6118;             border-color: rgba(196,146,42,0.28); background: rgba(196,146,42,0.08); }
+.s-tag.green  { color: #237550;             border-color: rgba(62,168,118,0.28); background: rgba(62,168,118,0.08); }
+.s-tag.rose   { color: #A63050;             border-color: rgba(212,98,122,0.28); background: rgba(212,98,122,0.08); }
+
+/* ── Gradient text helpers ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--purple) 0%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Code tokens ── */
+.token-keyword  { color: var(--purple); }
+.token-string   { color: var(--gold); }
+.token-function { color: var(--cyan); }
+.token-comment  { color: var(--text-muted); font-style: italic; }
+.token-number   { color: var(--rose); }
+
+/* ══════════════════════════════════════════════════════
+   TABLE — s-table
+   Styled data table for in-slide content.
+
+   Usage:
+     <div class="s-card">
+       <div class="s-card-head">...</div>
+       <div class="s-card-body" style="padding:0">
+         <table class="s-table">
+           <thead><tr><th>A</th><th>B</th></tr></thead>
+           <tbody><tr><td>x</td><td>y</td></tr></tbody>
+         </table>
+       </div>
+     </div>
+   ══════════════════════════════════════════════════════ */
+.s-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.77rem;
+  font-family: var(--font-body);
+}
+
+.s-table thead th {
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 8px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  background: #F8F8FC;
+  position: sticky;
+  top: 0;
+}
+
+.s-table tbody td {
+  padding: 7px 14px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  vertical-align: middle;
+  line-height: 1.4;
+}
+
+.s-table tbody tr:last-child td { border-bottom: none; }
+
+.s-table tbody tr:hover td {
+  background: rgba(108, 99, 196, 0.04);
+}
+
+/* Cell modifiers */
+.s-table .td-mono  { font-family: var(--font-mono); font-size: 0.72rem; color: #2A7AA8; }
+.s-table .td-badge { white-space: nowrap; }
+.s-table .td-muted { color: var(--text-muted); }
+.s-table .td-num   { font-family: var(--font-mono); color: var(--purple); text-align: right; }
+
+/* ══════════════════════════════════════════════════════
+   CHART — s-chart (horizontal bars)
+   GSAP-animatable bar chart.
+
+   Usage:
+     <div class="s-chart">
+       <div class="s-chart-row">
+         <span class="s-chart-label">Label</span>
+         <div class="s-chart-track">
+           <div class="s-chart-bar" data-width="75"
+                style="--c: var(--purple)"></div>
+         </div>
+         <span class="s-chart-val">75%</span>
+       </div>
+     </div>
+
+   Animate with GSAP:
+     gsap.fromTo('.s-chart-bar', {width:'0%'},
+       {width: el => el.dataset.width+'%', stagger:0.1, duration:1.4})
+   ══════════════════════════════════════════════════════ */
+.s-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.s-chart-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.s-chart-label {
+  font-family: var(--font-accent);
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.s-chart-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.s-chart-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 4px;
+  background: var(--c, var(--purple));
+  opacity: 0.75;
+}
+
+.s-chart-val {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  width: 34px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* Vertical bar chart variant */
+.s-chart-v {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  flex: 1;
+}
+
+.s-chart-v-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  height: 100%;
+}
+
+.s-chart-v-track {
+  flex: 1;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.s-chart-v-bar {
+  width: 100%;
+  height: 0%;
+  background: var(--c, var(--purple));
+  border-radius: 4px 4px 0 0;
+  min-height: 3px;
+  opacity: 0.75;
+}
+
+.s-chart-v-label {
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+/* ── Animate.css helpers ── */
+[data-animate] { opacity: 0; }
+[data-animate].animate__animated { opacity: 1; }

@@ -1,0 +1,15 @@
+{
+  "name": "impress-starter",
+  "version": "1.0.0",
+  "description": "impress.js 3D presentation boilerplate — GSAP, Font Awesome, Google Fonts, Animate.css",
+  "scripts": {
+    "start": "serve . -l 3000",
+    "dev": "serve . -l 3000",
+    "new": "node scripts/new-presentation.js"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  },
+  "keywords": ["impress", "impress.js", "presentation", "slideshow", "3d", "gsap"],
+  "license": "MIT"
+}

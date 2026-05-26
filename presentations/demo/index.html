@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo — impress-starter</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+  <link rel="stylesheet" href="../../shared/css/impress-base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a id="back-to-hub" href="../../index.html"><i class="fas fa-chevron-left"></i> All Decks</a>
+<div id="progress-bar"></div>
+<div id="step-counter">1 / 9</div>
+<div id="nav-hint">Space / Arrows &nbsp;·&nbsp; O for overview &nbsp;·&nbsp; ESC back</div>
+
+<div id="impress"
+     data-transition-duration="900"
+     data-width="1000"
+     data-height="700"
+     data-max-scale="3"
+     data-min-scale="0">
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 1 — Hero  (no chrome — full-bleed creative)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-1" class="step step-bare slide-hero"
+       data-x="0" data-y="0" data-scale="1">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="noise-overlay"></div>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <i class="fas fa-cube"></i>
+        <span>impress-starter boilerplate</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-line hero-line-1">Create</span>
+        <span class="hero-line hero-line-2 gradient-text">Stunning</span>
+        <span class="hero-line hero-line-3">Presentations</span>
+      </h1>
+      <p class="hero-sub">3D transforms · GSAP animations · Icon libraries · Beautiful typography</p>
+      <div class="hero-pills">
+        <span class="pill pill-purple"><i class="fas fa-cube"></i> impress.js</span>
+        <span class="pill pill-green"><i class="fas fa-bolt"></i> GSAP 3</span>
+        <span class="pill pill-cyan"><i class="fab fa-font-awesome"></i> Font Awesome</span>
+        <span class="pill pill-gold"><i class="fas fa-font"></i> Google Fonts</span>
+        <span class="pill pill-rose"><i class="fas fa-wand-magic-sparkles"></i> Animate.css</span>
+      </div>
+      <div class="hero-caret">
+        <i class="fas fa-arrow-right"></i>
+        <span>Press Space to begin</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 2 — Toolkit  (with chrome + s-card grid)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-2" class="step slide-toolkit"
+       data-x="2200" data-y="0" data-scale="1">
+    <div class="grid-bg"></div>
+
+    <div class="slide-chrome">
+      <div class="chrome-header">
+        <div class="chrome-dots">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+        </div>
+        <div class="chrome-sep"></div>
+        <i class="fas fa-layer-group chrome-icon"></i>
+        <span class="chrome-title">The Toolkit</span>
+        <span class="chrome-num">02 / 09</span>
+      </div>
+      <div class="chrome-body">
+        <div class="s-heading">
+          <h2>The Toolkit</h2>
+          <p class="s-sub">Six pre-wired tools — zero configuration needed</p>
+        </div>
+
+        <div class="s-row" style="flex:1">
+          <div class="s-col">
+            <div class="s-card accent-purple" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-cube s-card-icon"></i>
+                <span class="s-card-title">impress.js</span>
+                <span class="s-card-badge">engine</span>
+              </div>
+              <div class="s-card-body">
+                <p class="card-text">3D CSS transforms, zoom, depth, and smooth slide transitions.</p>
+                <div class="s-callout info">
+                  <i class="fas fa-circle-info"></i>
+                  <span>Handles all 3D camera movement automatically</span>
+                </div>
+              </div>
+            </div>
+            <div class="s-card accent-rose" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-wand-magic-sparkles s-card-icon"></i>
+                <span class="s-card-title">Animate.css</span>
+                <span class="s-card-badge">css anim</span>
+              </div>
+              <div class="s-card-body">
+                <p class="card-text">Add <code class="s-code">data-animate="animate__fadeInUp"</code> to any element.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="s-col">
+            <div class="s-card accent-green" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-bolt s-card-icon"></i>
+                <span class="s-card-title">GSAP 3</span>
+                <span class="s-card-badge">js anim</span>
+              </div>
+              <div class="s-card-body">
+                <p class="card-text">Professional timelines, staggers, spring physics, and custom beziers.</p>
+                <div class="s-callout tip">
+                  <i class="fas fa-lightbulb"></i>
+                  <span>Triggered via <code class="s-code">impress:stepenter</code> events</span>
+                </div>
+              </div>
+            </div>
+            <div class="s-card accent-purple" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-layer-group s-card-icon"></i>
+                <span class="s-card-title">Multi-Deck</span>
+                <span class="s-card-badge">workflow</span>
+              </div>
+              <div class="s-card-body">
+                <p class="card-text">Scaffold a new presentation instantly.</p>
+                <code class="s-code" style="display:block;margin-top:4px">npm run new -- talk-name</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="s-col">
+            <div class="s-card accent-cyan" style="flex:1">
+              <div class="s-card-head">
+                <i class="fab fa-font-awesome s-card-icon"></i>
+                <span class="s-card-title">Font Awesome 6</span>
+                <span class="s-card-badge">icons</span>
+              </div>
+              <div class="s-card-body">
+                <p class="card-text">2,000+ icons — solid, regular, and brand styles.</p>
+                <div class="icon-mini-grid">
+                  <i class="fas fa-rocket"></i><i class="fas fa-brain"></i>
+                  <i class="fas fa-code"></i><i class="fas fa-star"></i>
+                  <i class="fas fa-bolt"></i><i class="fas fa-crown"></i>
+                </div>
+              </div>
+            </div>
+            <div class="s-card accent-gold" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-font s-card-icon"></i>
+                <span class="s-card-title">Google Fonts</span>
+                <span class="s-card-badge">typography</span>
+              </div>
+              <div class="s-card-body">
+                <div class="s-kv-list">
+                  <div class="s-kv"><span class="s-kv-key">Display</span><span class="s-kv-val" style="font-family:var(--font-display);font-weight:700">Playfair Display</span></div>
+                  <div class="s-kv"><span class="s-kv-key">Body</span><span class="s-kv-val">Inter</span></div>
+                  <div class="s-kv"><span class="s-kv-key">Accent</span><span class="s-kv-val" style="font-family:var(--font-accent)">Space Grotesk</span></div>
+                  <div class="s-kv"><span class="s-kv-key">Code</span><span class="s-kv-val" style="font-family:var(--font-mono)">JetBrains Mono</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 3 — 3D Rotation  (chrome + 2-col layout)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-3" class="step slide-3d"
+       data-x="4400" data-y="0" data-rotate-y="75" data-scale="1"
+       data-transition-duration="1200">
+    <div class="dot-grid-bg"></div>
+
+    <div class="slide-chrome">
+      <div class="chrome-header">
+        <div class="chrome-dots">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+        </div>
+        <div class="chrome-sep"></div>
+        <i class="fas fa-cube chrome-icon"></i>
+        <span class="chrome-title">Third Dimension — data-rotate-y="75"</span>
+        <span class="chrome-num">03 / 09</span>
+      </div>
+      <div class="chrome-body">
+        <div class="s-heading">
+          <h2>Third Dimension</h2>
+          <p class="s-sub">This slide is rotated <strong style="color:var(--purple-light)">75°</strong> around the Y-axis — the camera flies to face it</p>
+        </div>
+
+        <div class="s-row" style="flex:1">
+          <!-- Left: attributes card -->
+          <div class="s-col" style="flex:0 0 290px">
+            <div class="s-card" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-code s-card-icon"></i>
+                <span class="s-card-title">HTML Attributes</span>
+              </div>
+              <div class="s-card-body">
+                <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+                  <span class="attr-tag">data-x="4400"</span>
+                  <span class="attr-tag">data-y="0"</span>
+                  <span class="attr-tag">data-rotate-y="75"</span>
+                  <span class="attr-tag">data-scale="1"</span>
+                </div>
+                <div class="s-divider"></div>
+                <div class="s-kv-list" style="margin-top:10px">
+                  <div class="s-kv">
+                    <span class="s-kv-key">rotate-x</span>
+                    <span class="s-kv-val" style="color:var(--rose)">Pitch · nod</span>
+                  </div>
+                  <div class="s-kv">
+                    <span class="s-kv-key">rotate-y</span>
+                    <span class="s-kv-val" style="color:var(--green)">Yaw · turn</span>
+                  </div>
+                  <div class="s-kv">
+                    <span class="s-kv-key">rotate-z</span>
+                    <span class="s-kv-val" style="color:var(--cyan)">Roll · tilt</span>
+                  </div>
+                </div>
+              </div>
+              <div class="s-card-foot">combine any axes for complex 3D transforms</div>
+            </div>
+          </div>
+
+          <!-- Right: cube visualization card -->
+          <div class="s-col" style="flex:1">
+            <div class="s-card accent-purple" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-cube s-card-icon"></i>
+                <span class="s-card-title">CSS 3D Cube</span>
+                <span class="s-card-badge">live preview</span>
+              </div>
+              <div class="s-card-body" style="align-items:center;justify-content:center">
+                <div class="cube-scene">
+                  <div class="css-cube">
+                    <div class="face front">Front</div>
+                    <div class="face back">Back</div>
+                    <div class="face right">Right</div>
+                    <div class="face left">Left</div>
+                    <div class="face top">Top</div>
+                    <div class="face bottom">Bottom</div>
+                  </div>
+                </div>
+                <div class="axis-info">
+                  <div class="axis-item"><span class="axis-label x">X</span><span>Horizontal</span></div>
+                  <div class="axis-item"><span class="axis-label y">Y</span><span>Vertical</span></div>
+                  <div class="axis-item"><span class="axis-label z">Z</span><span>Depth</span></div>
+                  <div class="axis-item"><span class="axis-label r">↻</span><span>Rotate</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 4 — Typography + Table  (chrome + table module)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-4" class="step slide-typography"
+       data-x="4400" data-y="2200" data-rotate-z="-3" data-scale="1">
+
+    <div class="slide-chrome">
+      <div class="chrome-header">
+        <div class="chrome-dots">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+        </div>
+        <div class="chrome-sep"></div>
+        <i class="fas fa-font chrome-icon"></i>
+        <span class="chrome-title">Typography & Data</span>
+        <span class="chrome-num">04 / 09</span>
+      </div>
+      <div class="chrome-body">
+        <div class="s-heading">
+          <h2>Typography & Data</h2>
+          <p class="s-sub">Font pairing system · table module · code tokens</p>
+        </div>
+
+        <div class="s-row" style="flex:1">
+          <!-- Left: two font sample cards -->
+          <div class="s-col" style="flex:0 0 360px">
+            <div class="s-card accent-purple" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-heading s-card-icon"></i>
+                <span class="s-card-title">Playfair Display</span>
+                <span class="s-card-badge">display</span>
+              </div>
+              <div class="s-card-body" style="justify-content:center">
+                <p class="sample-playfair">The quick brown fox jumps.</p>
+                <p class="font-meta">Serif · Bold 700 · Headlines</p>
+              </div>
+            </div>
+            <div class="s-card accent-cyan" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-align-left s-card-icon"></i>
+                <span class="s-card-title">Inter + JetBrains Mono</span>
+                <span class="s-card-badge">body + code</span>
+              </div>
+              <div class="s-card-body" style="justify-content:center;gap:6px">
+                <p class="sample-inter">Clean, readable, designed for screens. Perfect for body copy at any size.</p>
+                <p class="sample-mono">
+                  <span class="token-keyword">const</span> font = <span class="token-string">"Inter"</span>; <span class="token-comment">// readable</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: font reference table -->
+          <div class="s-col" style="flex:1">
+            <div class="s-card" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-table s-card-icon"></i>
+                <span class="s-card-title">Font Reference</span>
+                <span class="s-card-badge">s-table</span>
+              </div>
+              <div class="s-card-body" style="padding:0;overflow:auto">
+                <table class="s-table">
+                  <thead>
+                    <tr>
+                      <th>Font</th>
+                      <th>Style</th>
+                      <th>Use Case</th>
+                      <th>Variable</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td style="font-family:var(--font-display);font-weight:700;font-size:0.9rem">Playfair Display</td>
+                      <td><span class="s-tag purple">Serif</span></td>
+                      <td class="td-muted">Headlines · Titles</td>
+                      <td class="td-mono">--font-display</td>
+                    </tr>
+                    <tr>
+                      <td>Inter</td>
+                      <td><span class="s-tag cyan">Sans</span></td>
+                      <td class="td-muted">Body · UI text</td>
+                      <td class="td-mono">--font-body</td>
+                    </tr>
+                    <tr>
+                      <td style="font-family:var(--font-accent);font-weight:600">Space Grotesk</td>
+                      <td><span class="s-tag gold">Geometric</span></td>
+                      <td class="td-muted">Labels · Badges</td>
+                      <td class="td-mono">--font-accent</td>
+                    </tr>
+                    <tr>
+                      <td style="font-family:var(--font-mono)">JetBrains Mono</td>
+                      <td><span class="s-tag green">Mono</span></td>
+                      <td class="td-muted">Code · Numbers</td>
+                      <td class="td-mono">--font-mono</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="s-card-foot">
+                <i class="fas fa-circle-info" style="color:var(--cyan);margin-right:5px"></i>
+                All fonts load via Google Fonts — swap freely in the &lt;head&gt;
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 5 — Animation + Chart  (chrome + stats + chart)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-5" class="step slide-animations"
+       data-x="2200" data-y="2200" data-z="2000" data-rotate-x="-10" data-scale="1"
+       data-transition-duration="1100">
+    <div class="anim-bg"></div>
+
+    <div class="slide-chrome" style="background:transparent">
+      <div class="chrome-header">
+        <div class="chrome-dots">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+        </div>
+        <div class="chrome-sep"></div>
+        <i class="fas fa-bolt chrome-icon"></i>
+        <span class="chrome-title">Animation Power — GSAP 3</span>
+        <span class="chrome-num">05 / 09</span>
+      </div>
+      <div class="chrome-body">
+        <div class="s-heading">
+          <h2>Animation Power</h2>
+          <p class="s-sub">GSAP timelines triggered on step enter · counters · charts</p>
+        </div>
+
+        <!-- Stat counter cards -->
+        <div class="s-row" style="height:110px;flex-shrink:0">
+          <div class="s-card accent-purple" style="flex:1">
+            <div class="s-card-head">
+              <i class="fas fa-stopwatch s-card-icon"></i>
+              <span class="s-card-title">Precision Timing</span>
+            </div>
+            <div class="s-card-body s-stat">
+              <span class="counter-val s-stat-val" data-target="2400">0</span>
+              <span class="s-stat-unit">ms</span>
+              <span class="s-stat-label">resolution</span>
+            </div>
+          </div>
+          <div class="s-card accent-cyan" style="flex:1">
+            <div class="s-card-head">
+              <i class="fas fa-film s-card-icon"></i>
+              <span class="s-card-title">Smooth Output</span>
+            </div>
+            <div class="s-card-body s-stat">
+              <span class="counter-val s-stat-val" data-target="60">0</span>
+              <span class="s-stat-unit">fps</span>
+              <span class="s-stat-label">GPU accelerated</span>
+            </div>
+          </div>
+          <div class="s-card accent-green" style="flex:1">
+            <div class="s-card-head">
+              <i class="fas fa-microchip s-card-icon"></i>
+              <span class="s-card-title">GPU Accel.</span>
+            </div>
+            <div class="s-card-body s-stat">
+              <span class="counter-val s-stat-val" data-target="100">0</span>
+              <span class="s-stat-unit">%</span>
+              <span class="s-stat-label">CSS transforms</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart card -->
+        <div class="s-card" style="flex:1">
+          <div class="s-card-head">
+            <i class="fas fa-chart-bar s-card-icon" style="color:var(--purple-light)"></i>
+            <span class="s-card-title" style="color:var(--purple-light)">GSAP Easing Comparison</span>
+            <span class="s-card-badge">s-chart</span>
+          </div>
+          <div class="s-card-body" style="justify-content:center">
+            <div class="s-chart">
+              <div class="s-chart-row">
+                <span class="s-chart-label">Ease Out Cubic</span>
+                <div class="s-chart-track"><div class="s-chart-bar" data-width="88" style="--c:var(--purple-light)"></div></div>
+                <span class="s-chart-val">88%</span>
+              </div>
+              <div class="s-chart-row">
+                <span class="s-chart-label">Spring Physics</span>
+                <div class="s-chart-track"><div class="s-chart-bar" data-width="74" style="--c:var(--cyan)"></div></div>
+                <span class="s-chart-val">74%</span>
+              </div>
+              <div class="s-chart-row">
+                <span class="s-chart-label">Back Out</span>
+                <div class="s-chart-track"><div class="s-chart-bar" data-width="95" style="--c:var(--green)"></div></div>
+                <span class="s-chart-val">95%</span>
+              </div>
+              <div class="s-chart-row">
+                <span class="s-chart-label">Elastic</span>
+                <div class="s-chart-track"><div class="s-chart-bar" data-width="62" style="--c:var(--gold)"></div></div>
+                <span class="s-chart-val">62%</span>
+              </div>
+              <div class="s-chart-row">
+                <span class="s-chart-label">Linear</span>
+                <div class="s-chart-track"><div class="s-chart-bar" data-width="45" style="--c:var(--rose)"></div></div>
+                <span class="s-chart-val">45%</span>
+              </div>
+            </div>
+          </div>
+          <div class="s-card-foot">Bars animate from 0 on slide enter · add <code class="s-code">data-width</code> + <code class="s-code">--c</code> to any .s-chart-bar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 6 — Icon Library  (chrome + icon group cards)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-6" class="step slide-icons"
+       data-x="0" data-y="2200" data-rotate-z="5" data-scale="1">
+
+    <div class="slide-chrome">
+      <div class="chrome-header">
+        <div class="chrome-dots">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+        </div>
+        <div class="chrome-sep"></div>
+        <i class="fab fa-font-awesome chrome-icon"></i>
+        <span class="chrome-title">Icon Library</span>
+        <span class="chrome-num">06 / 09</span>
+      </div>
+      <div class="chrome-body">
+        <div class="s-heading">
+          <h2>Icon Library</h2>
+          <p class="s-sub">Font Awesome 6 — 2,000+ icons across three style sets</p>
+        </div>
+
+        <div class="s-col" style="flex:1">
+          <div class="s-card accent-purple" style="flex:1">
+            <div class="s-card-head">
+              <i class="fas fa-microchip s-card-icon"></i>
+              <span class="s-card-title">Technology</span>
+              <span class="s-card-badge">6 icons</span>
+            </div>
+            <div class="s-card-body" style="padding:10px 13px">
+              <div class="icon-row">
+                <div class="icon-item" style="--c:var(--purple)"><i class="fas fa-rocket"></i><span>rocket</span></div>
+                <div class="icon-item" style="--c:var(--purple)"><i class="fas fa-brain"></i><span>brain</span></div>
+                <div class="icon-item" style="--c:var(--purple)"><i class="fas fa-code"></i><span>code</span></div>
+                <div class="icon-item" style="--c:var(--purple)"><i class="fas fa-database"></i><span>database</span></div>
+                <div class="icon-item" style="--c:var(--purple)"><i class="fas fa-terminal"></i><span>terminal</span></div>
+                <div class="icon-item" style="--c:var(--purple)"><i class="fas fa-microchip"></i><span>microchip</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="s-card accent-cyan" style="flex:1">
+            <div class="s-card-head">
+              <i class="fas fa-display s-card-icon"></i>
+              <span class="s-card-title">Interface</span>
+              <span class="s-card-badge">6 icons</span>
+            </div>
+            <div class="s-card-body" style="padding:10px 13px">
+              <div class="icon-row">
+                <div class="icon-item" style="--c:var(--cyan)"><i class="fas fa-bolt"></i><span>bolt</span></div>
+                <div class="icon-item" style="--c:var(--cyan)"><i class="fas fa-shield-halved"></i><span>shield</span></div>
+                <div class="icon-item" style="--c:var(--cyan)"><i class="fas fa-cloud"></i><span>cloud</span></div>
+                <div class="icon-item" style="--c:var(--cyan)"><i class="fas fa-layer-group"></i><span>layers</span></div>
+                <div class="icon-item" style="--c:var(--cyan)"><i class="fas fa-chart-line"></i><span>chart</span></div>
+                <div class="icon-item" style="--c:var(--cyan)"><i class="fas fa-cubes"></i><span>cubes</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="s-card accent-gold" style="flex:1">
+            <div class="s-card-head">
+              <i class="fas fa-star s-card-icon"></i>
+              <span class="s-card-title">Essentials</span>
+              <span class="s-card-badge">6 icons</span>
+            </div>
+            <div class="s-card-body" style="padding:10px 13px">
+              <div class="icon-row">
+                <div class="icon-item" style="--c:var(--gold)"><i class="fas fa-star"></i><span>star</span></div>
+                <div class="icon-item" style="--c:var(--gold)"><i class="fas fa-crown"></i><span>crown</span></div>
+                <div class="icon-item" style="--c:var(--gold)"><i class="fas fa-gem"></i><span>gem</span></div>
+                <div class="icon-item" style="--c:var(--gold)"><i class="fas fa-trophy"></i><span>trophy</span></div>
+                <div class="icon-item" style="--c:var(--gold)"><i class="fas fa-lightbulb"></i><span>idea</span></div>
+                <div class="icon-item" style="--c:var(--gold)"><i class="fas fa-fire"></i><span>fire</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 7 — Zoom Focus  (no chrome — dramatic creative)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-7" class="step step-bare slide-focus"
+       data-x="-2200" data-y="1100" data-scale="0.25"
+       data-transition-duration="1400">
+    <div class="focus-spotlight"></div>
+
+    <div class="focus-inner">
+      <div class="focus-icon"><i class="fas fa-magnifying-glass-plus"></i></div>
+      <h2 class="focus-title gradient-text-gold">FOCUS</h2>
+      <p class="focus-desc">
+        <code class="s-code">data-scale="0.25"</code> — impress.js zooms the camera
+        in close to frame this tiny step, creating a dramatic close-up.
+      </p>
+      <div class="focus-formula">
+        <i class="fas fa-arrows-to-dot" style="color:var(--gold)"></i>
+        <span>Zoom factor</span>
+        <strong>4×</strong>
+        <span>closer than normal</span>
+      </div>
+      <p class="focus-hint">No chrome · No frame · Pure creative freedom</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 8 — Overview  (no chrome — transparent minimal)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-8" class="step step-bare slide-overview"
+       data-x="1100" data-y="1100" data-scale="9"
+       data-transition-duration="1600">
+    <div class="overview-inner">
+      <div class="overview-label">
+        <i class="fas fa-expand"></i>
+        <span>The Big Picture</span>
+      </div>
+      <p class="overview-sub"><code class="s-code">data-scale="9"</code> — camera pulls back to reveal all slides</p>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════════════════
+       SLIDE 9 — CTA  (chrome + 2-col layout)
+       ══════════════════════════════════════════════════════ -->
+  <div id="step-9" class="step slide-cta"
+       data-x="1100" data-y="1100" data-scale="1"
+       data-transition-duration="1000">
+    <div class="blob blob-cta-1"></div>
+    <div class="blob blob-cta-2"></div>
+
+    <div class="slide-chrome" style="background:transparent">
+      <div class="chrome-header">
+        <div class="chrome-dots">
+          <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
+        </div>
+        <div class="chrome-sep"></div>
+        <i class="fas fa-terminal chrome-icon"></i>
+        <span class="chrome-title">Get Started</span>
+        <span class="chrome-num">09 / 09</span>
+      </div>
+      <div class="chrome-body">
+        <div class="s-row" style="flex:1">
+          <!-- Left: steps -->
+          <div class="s-col" style="flex:1">
+            <div class="cta-badge">
+              <i class="fas fa-check-circle"></i>
+              <span>You've seen it all</span>
+            </div>
+            <h2 class="cta-title">Ready to <span class="gradient-text">Create</span>?</h2>
+
+            <div class="s-card" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-terminal s-card-icon"></i>
+                <span class="s-card-title">Quick Start</span>
+              </div>
+              <div class="s-card-body" style="gap:10px">
+                <div class="cta-step">
+                  <span class="cs-num">1</span>
+                  <div class="cs-content">
+                    <span class="cs-cmd"><i class="fas fa-download"></i> npm install</span>
+                    <span class="cs-desc">Install serve for local dev</span>
+                  </div>
+                </div>
+                <div class="cta-step">
+                  <span class="cs-num">2</span>
+                  <div class="cs-content">
+                    <span class="cs-cmd"><i class="fas fa-play"></i> npm start</span>
+                    <span class="cs-desc">Launch at localhost:3000</span>
+                  </div>
+                </div>
+                <div class="cta-step">
+                  <span class="cs-num">3</span>
+                  <div class="cs-content">
+                    <span class="cs-cmd"><i class="fas fa-plus"></i> npm run new -- my-talk</span>
+                    <span class="cs-desc">Scaffold a new presentation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: links card -->
+          <div class="s-col" style="flex:0 0 230px">
+            <div class="s-card accent-purple" style="flex:1">
+              <div class="s-card-head">
+                <i class="fas fa-arrow-up-right-from-square s-card-icon"></i>
+                <span class="s-card-title">Links</span>
+              </div>
+              <div class="s-card-body" style="gap:10px;justify-content:center">
+                <a href="../../index.html" class="cta-btn-primary">
+                  <i class="fas fa-home"></i> Back to Hub
+                </a>
+                <a href="https://impress.js.org" target="_blank" rel="noopener" class="cta-btn-secondary">
+                  impress.js docs <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener" class="cta-btn-secondary">
+                  GSAP docs <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <div class="s-divider"></div>
+                <div class="s-callout info" style="font-size:0.74rem">
+                  <i class="fas fa-lightbulb"></i>
+                  <span>Press <strong>O</strong> for the overview map of all slides</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /#impress -->
+
+<script src="https://unpkg.com/impress.js/js/impress.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="../../shared/js/impress-utils.js"></script>
+
+<script>
+(function () {
+  'use strict';
+
+  const tls = {};
+  function kill(id) { if (tls[id]) { tls[id].kill(); delete tls[id]; } }
+
+  document.addEventListener('impress:stepenter', function (e) {
+    const id = e.target.id;
+
+    /* ── Slide 1: Hero ── */
+    if (id === 'step-1') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-1 .hero-eyebrow', { opacity:0, y:-20, duration:0.5 })
+        .from('#step-1 .hero-line-1',  { opacity:0, x:-60, duration:0.55, ease:'power3.out' }, '-=0.1')
+        .from('#step-1 .hero-line-2',  { opacity:0, x:-80, duration:0.55, ease:'power3.out' }, '-=0.3')
+        .from('#step-1 .hero-line-3',  { opacity:0, x:-60, duration:0.55, ease:'power3.out' }, '-=0.3')
+        .from('#step-1 .hero-sub',     { opacity:0, y:18,  duration:0.4 }, '-=0.15')
+        .from('#step-1 .pill',         { opacity:0, y:14, scale:0.85, stagger:0.07, duration:0.35, ease:'back.out(1.4)' }, '-=0.1')
+        .from('#step-1 .hero-caret',   { opacity:0, duration:0.4 });
+      tls[id] = tl;
+    }
+
+    /* ── Slide 2: Toolkit ── */
+    if (id === 'step-2') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-2 .chrome-header', { opacity:0, y:-10, duration:0.3 })
+        .from('#step-2 .s-heading',     { opacity:0, y:-14, duration:0.4 }, '-=0.1')
+        .from('#step-2 .s-card',        { opacity:0, y:30, scale:0.94, stagger:0.07, duration:0.4, ease:'power2.out' }, '-=0.1');
+      tls[id] = tl;
+    }
+
+    /* ── Slide 3: 3D ── */
+    if (id === 'step-3') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-3 .s-heading',   { opacity:0, y:-16, duration:0.4 })
+        .from('#step-3 .s-card',      { opacity:0, x:-20, stagger:0.15, duration:0.5, ease:'power2.out' }, '-=0.1')
+        .from('#step-3 .axis-item',   { opacity:0, y:10, stagger:0.08, duration:0.3 }, '-=0.2');
+      tls[id] = tl;
+    }
+
+    /* ── Slide 4: Typography + Table ── */
+    if (id === 'step-4') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-4 .s-heading',   { opacity:0, y:-16, duration:0.4 })
+        .from('#step-4 .s-card',      { opacity:0, x:-20, stagger:0.12, duration:0.45, ease:'power2.out' }, '-=0.1')
+        .from('#step-4 tbody tr',     { opacity:0, x:20, stagger:0.08, duration:0.35 }, '-=0.2');
+      tls[id] = tl;
+    }
+
+    /* ── Slide 5: Animation + Chart ── */
+    if (id === 'step-5') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-5 .s-heading',   { opacity:0, y:-14, duration:0.4 })
+        .from('#step-5 .s-card',      { opacity:0, y:24, stagger:0.08, duration:0.4, ease:'power2.out' }, '-=0.1');
+
+      /* Animated counters */
+      document.querySelectorAll('#step-5 .counter-val').forEach(function (el) {
+        const target = parseInt(el.dataset.target, 10);
+        const obj = { val: 0 };
+        gsap.to(obj, {
+          val: target, duration: 2, delay: 0.5, ease: 'power2.out',
+          onUpdate: function () { el.textContent = Math.round(obj.val); }
+        });
+      });
+
+      /* Chart bars */
+      document.querySelectorAll('#step-5 .s-chart-bar').forEach(function (el) {
+        gsap.fromTo(el, { width: '0%' },
+          { width: el.dataset.width + '%', duration: 1.4, delay: 0.7, ease: 'power3.out' }
+        );
+      });
+
+      tls[id] = tl;
+    }
+
+    /* ── Slide 6: Icons ── */
+    if (id === 'step-6') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-6 .s-heading',   { opacity:0, y:-14, duration:0.4 })
+        .from('#step-6 .s-card',      { opacity:0, y:20, stagger:0.12, duration:0.4 }, '-=0.1')
+        .from('#step-6 .icon-item',   { opacity:0, y:14, scale:0.6, stagger:{each:0.03,from:'start'}, duration:0.3, ease:'back.out(1.7)' }, '-=0.3');
+      tls[id] = tl;
+    }
+
+    /* ── Slide 7: Focus ── */
+    if (id === 'step-7') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-7 .focus-icon',    { opacity:0, scale:0.3, duration:0.7, ease:'elastic.out(1,0.5)' })
+        .from('#step-7 .focus-title',   { opacity:0, y:16, duration:0.5 }, '-=0.2')
+        .from('#step-7 .focus-desc',    { opacity:0, y:12, duration:0.4 }, '-=0.2')
+        .from('#step-7 .focus-formula', { opacity:0, scale:0.85, duration:0.4, ease:'back.out(1.4)' }, '-=0.1')
+        .from('#step-7 .focus-hint',    { opacity:0, duration:0.4 });
+      tls[id] = tl;
+    }
+
+    /* ── Slide 8: Overview ── */
+    if (id === 'step-8') {
+      kill(id);
+      gsap.from('#step-8 .overview-label', { opacity:0, scale:0.85, duration:0.6, ease:'power2.out' });
+      gsap.from('#step-8 .overview-sub',   { opacity:0, y:8, duration:0.5, delay:0.3 });
+    }
+
+    /* ── Slide 9: CTA ── */
+    if (id === 'step-9') {
+      kill(id);
+      const tl = gsap.timeline();
+      tl.from('#step-9 .cta-badge',      { opacity:0, y:-16, duration:0.4 })
+        .from('#step-9 .cta-title',      { opacity:0, y:24, duration:0.5, ease:'power3.out' }, '-=0.1')
+        .from('#step-9 .s-card',         { opacity:0, y:20, stagger:0.1, duration:0.4, ease:'power2.out' }, '-=0.15')
+        .from('#step-9 .cta-step',       { opacity:0, x:-20, stagger:0.1, duration:0.35 }, '-=0.3')
+        .from('#step-9 .cta-btn-primary, #step-9 .cta-btn-secondary, #step-9 .s-callout',
+              { opacity:0, y:12, stagger:0.08, duration:0.3, ease:'back.out(1.4)' }, '-=0.2');
+      tls[id] = tl;
+    }
+  });
+
+  impress().init();
+})();
+</script>
+</body>
+</html>

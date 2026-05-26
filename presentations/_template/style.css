@@ -1,0 +1,138 @@
+/* =====================================================
+   _template/style.css — starting point for your deck
+   Copy, rename, and customize freely.
+   ===================================================== */
+
+/* Canvas background */
+#impress {
+  background: var(--bg);
+}
+
+/* ── Slide 1: Title ── */
+.slide-title {
+  background: linear-gradient(145deg, #09090f 0%, #0e0820 60%, #07111f 100%);
+  display: flex;
+  align-items: center;
+}
+
+.slide-title .inner {
+  padding: 60px 80px;
+  width: 100%;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--purple-light);
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  padding: 5px 13px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-family: var(--font-accent);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* ── Slide 2: Content ── */
+.slide-content {
+  background: var(--bg-alt);
+}
+
+.slide-content .inner {
+  padding: 50px 65px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.bullet-list li i {
+  color: var(--green);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Slide 3: End ── */
+.slide-end {
+  background: linear-gradient(145deg, #0a0520 0%, #07111f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.end-inner {
+  text-align: center;
+  padding: 60px;
+}
+
+.end-title {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+
+.end-sub {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  font-family: var(--font-accent);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--purple);
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.back-btn:hover {
+  background: var(--purple-light);
+  transform: translateY(-2px);
+}

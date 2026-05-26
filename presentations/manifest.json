@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "demo",
+    "title": "Demo Presentation",
+    "description": "A full showcase of impress-starter — 3D transforms, GSAP, icons, fonts, and transitions.",
+    "slides": 9,
+    "theme": "dark",
+    "created": "2024-01-01"
+  }
+]
